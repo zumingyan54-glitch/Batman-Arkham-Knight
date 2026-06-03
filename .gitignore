@@ -1,0 +1,36 @@
+# Unreal Engine
+Binaries/
+Intermediate/
+Saved/
+*.sln
+*.vcxproj*
+DerivedDataCache/
+
+# Build outputs
+*.exe
+*.dll
+*.lib
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.bak
+*.log
+
+# Large files (if using Git LFS)
+*.fbx
+*.blend
+*.psd
+
+# Local config
+local_config.ini
