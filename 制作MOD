@@ -1,0 +1,497 @@
+UPK Explorer
+From PCGamingWiki, the wiki about fixing PC games
+
+UPK Explorer
+Developers
+FCH823
+Wastelander121
+Release dates
+Windows	June 9, 2023[1]
+
+Contents
+[+]Getting Started
+[+]Frequently asked questions
+Basic features
+Advanced features
+Video Tutorials
+[+]General Tutorials
+[+]Advanced Tutorials
+[+]Game-Specific tutorials
+Troubleshooting
+[+]Game Compatibility
+[+]Documentation - Basic
+[+]Documentation - Advanced
+Known Issues
+UPK Explorer is a universal Unreal Engine 3 Modding tool, with limited compatibility for some Unreal Engine 2 games. This tool is capable of editing many aspects of Unreal Engine 2/3 games including the modification of textures, object properties, meshes and materials.
+
+Getting Started • Link
+Getting Started with UPK Explorer • Link
+Step 1: Download UPK Explorer.
+Step 2: Extract UPK Explorer to a folder you will remember. We recommend C:\Modding Programs\Unreal\UPK Explorer.
+Step 3: Open UPK Explorer.exe
+Step 4: Set your working folder. We recommend C:\UPK Working. This is where your objects will be dumped and injected from.
+Getting Started with TFC Installer • Link
+ Multiple texture packs/game patches can update the same package file. For instance, a mod that turns Robin's hair blond will not conflict with a mod that changes the colour of his suit.
+ The texture pack/game patch installed last will take precedent if the same textures/object are edited in both packs.
+ If you are using TFC Installer via Vortex, make sure to check for updates before installing any mods as new mods may require the latest TFC Installer in order to function correctly.
+Step 1: Download TFC Installer.
+Step 2: Extract TFC Installer to a folder you remember. We recommend C:\Modding Programs\Unreal\TFC Installer.
+Step 3: Open TFC Installer.exe
+Step 4: Select your game folder.
+Step 5: Select your mod folder.
+Step 6: Click Update [Game] or Update [DLC] or Update All.
+Frequently asked questions • Link
+Q: What are game patches for? • Link
+A: Game patches are for creating stackable mods that modify existing game files. Replacing just the modified objects reduces download size and makes mod incompatibility much less likely. In addition to creating stackable replacement/additional objects, it also patches uncompressed_size, table of contents (TOC) files and removing SHA checks from the exe to prevent crashes when modifying certain packages.
+
+Q: What is the intended use case for single package edits if game patches are the intended method of modifying games? • Link
+A: Single package mode is intended to turn existing game files into DLC packages, such as additional skins.
+
+Q: Is it possible to do something similar for INI or localisation files to avoid replacing the entire file? • Link
+A: Yes, we have an IniPatch system that's designed to add, replace and remove individual lines from both INI files and localisation files, making them stackable while leaving users' existing key bindings and engine settings intact where possible.
+
+ IniPatch may not be compatible with all games, such as titles that use Coalesced config files rather than loose INIs.
+Basic features • Link
+Feature	Additional Information
+SHA Check Bypass	Bypasses SHA checks that some games use. The exe will be patched alongside the installation of a texture pack or game patch.
+Texture Export	Exports textures in DDS format.
+Texture Import	Imports textures from DDS format.
+Texture Pack Creation	Creates texture packs that can be installed with TFC Installer.
+TOC/Uncompressed_Size Patcher	Uncompressed_size and TOC files are automatically updated when a texture pack or game patch is installed as needed.
+Advanced features • Link
+ The following features require that UPK Explorer is in "Advanced Mode".
+Feature	Additional Information
+Add/Remove Arrays (EXPERIMENTAL)	Allows the user to add or remove arrays from objects within a package file.
+Add/Remove Properties (EXPERIMENTAL)	Allows the user to add or remove properties from objects within a package file.
+FBX Model Export	Allows the user to export Static and Skeletal meshes to FBX format from the object editor.
+FBX Model Import (EXPERIMENTAL)	Allows the user to import Static and Skeletal meshes to FBX format from the object editor. Please note that FBX import is not implemented for Unreal Engine 2 titles.
+Game Patch Creation	Allows for modification of specific objects (mesh swaps, property edits etc) to be patched into package files without conflicting. Note: This is the intended method, mods that replace the package file entirely will still conflict. Can be installed alongside TexturePacks and INI Patches with TFC Installer.
+INI Patch Creation	Allows for modifications of INI files on a per-line basis. INI Patches will add, remove and change specific lines in an INI so you can have multiple edits to the same file without conflicts. Can be installed alongside TexturePacks and Game Patches with TFC Installer.
+Import Table Copy/Paste	Allows the user to copy multiple entries at once from one import table to another.
+Import Table Editor	Allows the user to add new, remove and edit imports to the package file.
+Loose file installation	Allows for modifications to have new loose files that will automatically be copied to the game or system folder as needed. Can be installed alongside INI Patches, TexturePacks and Game Patches with TFC Installer.
+Material Editor	Allows the user to edit materials from within the package file.
+Mesh Displacement	Allows the user to change the mesh origin point, allowing the mesh to move to another location relative to its original placement.
+Mesh Preview	Allows the user to view all supported static/skeletal meshes in any given game, as well as display their package of origin.
+Mesh Rotation	Allows the user to change the rotation of the mesh on the x,y,z axis.
+Name Table Editor	Allows the user to rename any asset within the UPK, including longer or shorter strings.
+Object Deletion	Allows the user to delete objects from a package file.
+Object Import/Export	Allows the user to import and export objects to and from binary files.
+Preserve/Import Properties	Allows the user to import, preserve or nullify specific properties from imported objects, allowing for the addition or removal of certain properties.
+Properties Editor	Allows the user to edit the properties of classes within the UPK.
+Sound Import	[Allows the import of audio into Sound\NodeWave\Ex]
+Sound Export	[Allows the export of audio from Sound\NodeWave\Ex]
+Video Tutorials • Link
+ Video tutorials showcasing certain features. To request a video tutorial please ask for one either in the Youtube comments section or over on the UPK Explorer or TFC Installer Nexus pages.
+Tutorial
+Requirements and TexturePack install	
+TexturePack and GamePatch creation	
+FSB Audio generation and replacement	
+General Tutorials • Link
+How to create a texture replacement mod (Texture Pack) • Link
+Step 1: Within UPK Explorer, click "Open Game Folder" and select your game's install folder. For example, H:\SteamLibrary\steamapps\common\Dishonored. select the base game or DLC you wish to mod, then navigate to the "Extract Textures" tab and extract the textures you desire.
+Step 2: Navigate to your extracted textures. You will find them in UPK Working Folder. Ex; [UPK Working]\Dishonored\Exports\PF_DXT1.
+Step 3: Open the DDS files from the Exports\PF_DXT1 folder with your image editor of choice, edit them as desired, then move the textures from Exports\PF_DXT1 to Imports\PF_DXT1.
+Step 4: Within UPK Explorer, navigate to "Create Texture Pack" you should see your modified textures in the list. Click on "Create Texture Pack" at the bottom.
+Step 5: With the texture pack created, open TFC Installer, input your game folder and mod folder and click "Update".
+Step 6: To share your mod with others, all you have to do is zip up your MyMod folder. It is recommended to rename your MyMod folder to something unique beforehand so that it doesn't get overwritten by other mods.
+How to create a texture replacement mod (Single Package) • Link
+!! Single package texture replacement will store the texture at full resolution. It is only recommended to use this method if you are creating DLC mods, such as additional skins!
+
+Step 1: Within UPK Explorer, click "Open Package File" and select your file. For example, H:\SteamLibrary\steamapps\common\Dishonored\DishonoredGame\CookedPCConsole\DishonoredGame.upk,then navigate to the "Extract Textures" tab and extract the textures you desire.
+Step 2: Navigate to your extracted textures. You will find them in UPK Working Folder. Ex; [UPK Working]\Dishonored\Exports\PF_DXT1.
+Step 3: Open the DDS files from the Exports\PF_DXT1 folder with your image editor of choice, edit them as desired, then move the textures from Exports\PF_DXT1 to Imports\PF_DXT1.
+Step 4: Within UPK Explorer, navigate to "Inject Textures" you should see your modified textures in the list. Click on "Inject Textures and Save Copy" at the bottom.
+How to convert texture mods from Texmod to TFC Installer • Link
+Step 1: Within UPK Explorer, open your game/DLC folder and extract the required textures for the mod, for example, the skin textures for your character.
+Step 2: Use TPFExtract.exe to extract Texmod's TPF file. If extracted correctly you should now see the textures in a workable format.
+Step 3: Navigate to the textures you have extracted from UPK Explorer. You will find them in UPK Working Folder. Ex; UPK Working\Batman Arkham City\Exports\PF_DXT1.
+Step 4: Open the textures you extracted from the TPF archive with the image editor of your choice and save them as DDS, overwriting the other DDS files in your Exports folder. It's important to keep the correct pixel format.
+Step 5: Move the DDS textures to the correct pixel format folder. Eg; UPK Working\Batman Arkham City\Imports\PF_DXT1 and then, within UPK Explorer, navigate to "Create Texture Pack" you should see your modified textures in the list. Click on "Create Texture Pack" at the bottom.
+Step 6: With the texture pack created, just use TFC Installer to apply the mod.
+Step 7: To share your mod with others, all you have to do is zip up your MyMod folder. It is recommended to rename your MyMod folder to something unique beforehand so that it doesn't get overwritten by other mods.
+ Only share converted mods that you yourself have made, unless you have permission from the original author to convert it on their behalf.
+How to convert texture mods from Resorep/Special K to TFC Installer • Link
+Step 1: Within UPK Explorer, open your game/DLC folder and extract the required textures for the mod, for example, the skin textures for your character.
+Step 2: Rename the numbered textures from the Resorep/Special K textures folder to the names of the ones extracted by UPK Explorer.
+Step 3: Some DDS files may need to be resaved to the correct pixel format with mipmaps generated.
+Step 4: Move the DDS textures to the correct pixel format folder. Eg; UPK Working\Batman Arkham City\Imports\PF_DXT1 and then, within UPK Explorer, navigate to "Create Texture Pack" you should see your modified textures in the list. Click on "Create Texture Pack" at the bottom.
+Step 6: With the texture pack created, just use TFC Installer to apply the mod.
+Step 7: To share your mod with others, all you have to do is zip up your MyMod folder. It is recommended to rename your MyMod folder to something unique beforehand so that it doesn't get overwritten by other mods.
+ Only share converted mods that you yourself have made, unless you have permission from the original author to convert it on their behalf.
+How to convert loose file mods to install with TFC Installer • Link
+ For the purposes of this tutorial we'll be converting the Mission Stats mod for Dishonored.
+Step 1: Open the game folder with UPK Explorer, then close it.
+Step 2: Place the dinput8.dll and NativeMods folder into the UPK Working\Dishonored\MyMod\Game\Binaries\Win32 folder.
+Step 3: To share your mod with others, all you have to do is zip up your MyMod folder. It is recommended to rename your MyMod folder to something unique beforehand so that it doesn't get overwritten by other mods.
+ Only share converted mods that you yourself have made, unless you have permission from the original author to convert it on their behalf.
+Advanced Tutorials • Link
+ All "Advanced Tutorials" will require UPK Explorer to be set to Advanced Mode or Developer Mode.
+How to create single package edits • Link
+ Single package editing is only intended to be used for creating DLC mods, such as new skin slots. Please use the game patch method for editing existing game files.
+Step 1: Within UPK Explorer, open your package file directly with the "Open Package File" option.
+Step 2: Make your desired changes to the package and click "Save Copy".
+Step 3: Rename the new _copy package as necessary.
+How to create a Game Patch • Link
+ Do not create game patches on top of previously modified files as this may lead to issues.
+Step 1: Within UPK Explorer, open your game/DLC folder.
+Step 2: Within UPK Explorer, navigate to the package file(s) you wish to edit.
+Step 3: Make your desired changes to the UPK(s) and click "Create game patch" at the bottom of the list.
+Step 4: With the game patch created, just use TFC Installer to apply the mod.
+Step 5: To share your mod with others, all you have to do is zip up your MyMod folder. It is recommended to rename your MyMod folder to something unique beforehand so that it doesn't get overwritten by other mods.
+ Game patches are the intended way to modify existing packages as they are designed to be stackable. Mods that replace existing UPK files are not recommended as they're generally not stackable and may lead to issues.
+How to add multiple entries into an Import Table at once. • Link
+Step 1: Within UPK Explorer, open the package file you wish to copy the imports from.
+Step 2: Go to the Object Imports tab, press Control+A to select all, right click and copy.
+Step 3: Within UPK Explorer, open the package file you wish to add the imports to.
+Step 4: Open the Object Imports tab and click the paste button.
+Step 5: You may get errors about unresolved packages. To fix this, you must go to the Objects tab and add the packages and hierarchy that the import expects. Then paste again.
+How to replace a name • Link
+ It is recommended not to replace names with game patches. Instead, use the add new name method and assign your new name to the object.
+Step 1: Within UPK Explorer, open your package file either via the game folder or opening the package directly.
+Step 2: Navigate to the "Names" tab.
+Step 3: Find the name you wish to replace.
+Step 4: Click the name and replace as needed.
+Step 5: Save copy.
+How to add a new name • Link
+Step 1: Within UPK Explorer, open your package file either via the game folder or the package directly.
+Step 2: Within UPK Explorer, find the object with the current name from the "Objects" tab.
+Step 3: Click the name of the object and remove the old name.
+Step 4: Type in your new name and click "Create new name" when prompted.
+Step 5: Save copy/create game patch.
+How to swap binary objects • Link
+Step 1: Within UPK Explorer, open the package with the object you wish to export.
+Step 2: Navigate to Edit Package>Objects.
+Step 3: Search for the object you are looking for. It is also recommended that you enter the class name in the search bar, along with ticking 'Exact type match' for easier navigation.
+Step 4: Once you have found your desired object, click export and then save.
+Step 5: Open the target package. This is the UPK you wish to replace the object in.
+Step 6: Navigate to the Objects tab.
+Step 7: Search for the object you are looking for. It is also recommended that you enter the class name in the search bar, along with ticking 'Exact type match' for easier navigation.
+Step 8: With the target object selected, click "Import". You may now decide which properties to import (data from the new object) and preserve (data from the original object) or you can deselect both, which will remove the property.
+ Depending on the object you are importing, certain properties may need to be imported/preserved. It is recommended to try different combinations if things don't appear as they should. If unsure, preserve all and ignore any new properties being added.
+How to modify SWF/GFX movie files • Link
+ A great guide to modifying SWFMovie files was created by NeverAloneInTheAsylum
+Step 1: Within UPK Explorer, open the package file you wish to modify.
+Step 2: Go to the objects tab and search by type SWF or GFX.
+Step 3: Find your desired SWF/GFX and click Export SWF.
+Step 4: Edit the SWF/GFX file inside an editing tool, we recommend JPEXS Free Flash Decompiler.
+Step 5: Once edited, save the SWF from the editing tool and then from UPK Explorerclick Import SWF/GFX.
+Step 6: Now that you have imported your desired SWF/GFX, click "save copy" or "create game patch".
+INI Modding • Link
+Different types of IniPatch • Link
+File	Effect
+FileName.ini.IniPatch	Updates FileName.ini, if it exists.
+Filename.ini.IniPatchReadonly	Updates FileName.ini, if it exists, and applies a Read-Only attribute.
+Filename.ini.IniPatchCreateOrUpdate	Updates FileName.ini, if it exists, and creates it if it does not exist.
+How to replace specific values in an INI or Localisation file via an INIPatch • Link
+Step 1: Find your game's config folder and the ini file you wish to modify. In this example we will use X-Men Origins: Wolverine's WEngine.ini, which is located in "MyDocuments\Wolverine\WGame\Config".
+Step 2: Create a new text file with the modifcatiions you wish to make. In this example, we will change the MaxSmoothedFrameRate from 62 to 999, below are examples of the ini modification.
+[Engine.GameEngine]	Effect
+MaxSmoothedFrameRate=999	Will update the MaxSmoothedFrameRate value from it's original (62) to new value (999), or add the value if it does not exist.
+-MaxSmoothedFrameRate=62	Will remove original MaxSmoothedFrameRate value.
++MaxSmoothedFrameRate=999	Will add new MaxSmoothedFrameRate=999 value, regardless of if one exists or not.
+.MaxSmoothedFrameRate=999	Will update the MaxSmoothedFrameRate value to 999, if the key is present in the ini.
+Step 3: Save the txt file and change the name and to WEngine.ini.IniPatch
+ IniPatch files are case sensitive. Make sure you type it out exactly.
+Step 4: Place the WEngine.ini.IniPatch file inside UPK Working\XMen Origins\MyMod\System\MyDocuments\Wolverine\WGame\Config.
+Step 5: Install the MyMod folder with TFC Installer.
+How to replace a specific value in collections • Link
+ Collections are groups of keys that share the same name but have different values. These are not automatically picked up as individual items and must be declared separately. Not doing so will result in the whole collection being replaced by the values of the IniPatch.
+Step 1: Find your game's config folder and the ini file you wish to modify. In this example we will use X-Men Origins: Wolverine's WInput.ini, which is located in "MyDocuments\Wolverine\WGame\Config".
+Step 2: Create a new text file with the modifcatiions you wish to make. In this example, we will change the MoveForward speed from 1.0 to 4.0. In order to do this we must type out the name of the keybinding at the beginning of the line in asterisks so that it can be detected as a unique entry of the collection. Your txt file should look like this.
+[Engine.PlayerInput]	Effect
+(*Name="MoveForward"*)Bindings=(Name="MoveForward",Command="Axis aBaseY Speed=4.0")	Will update the key if it exists, or add it if it does not.
+-(*Name="MoveForward"*)Bindings=(Name="MoveForward",Command="Axis aBaseY Speed=1.0")	Will remove the original key from the ini.
++(*Name="MoveForward"*)Bindings=(Name="MoveForward",Command="Axis aBaseY Speed=4.0")	Will add new key.
+.(*Name="MoveForward"*)Bindings=(Name="MoveForward",Command="Axis aBaseY Speed=4.0")	Will update the key only if the key is already present in the ini.
+Step 3: Save the txt file and change the name and to WInput.ini.IniPatch
+ IniPatch files are case sensitive. Make sure you type it out exactly.
+Step 4: Place the WInput.ini.IniPatch file inside UPK Working\XMen Origins\MyMod\System\MyDocuments\Wolverine\WGame\Config.
+Step 5: Install the MyMod folder with TFC Installer.
+Material Editing • Link
+How to replace textures used in your Material • Link
+Step 1: Navigate to your Material or Material Instance Constant from the object editor.
+Step 2: Replace the texture references from the Textures tab.
+
+ Some materials will be incompatible with some Pixel Formats. For example, if a material is expecting a V8U8 texture and you use a DXT1 to replace it, you may run into problems ingame.
+Step 3: Save copy if editing a singular package or create game patch to save your newly edited material.
+
+How to replace/edit properties used in your Material • Link
+Step 1: Navigate to your Material or Material Instance Constant from the object editor.
+Step 2: Find the property you wish to edit, usually this will be in an array of either ScalarParameterValues or VectorParameterValues.
+Step 3: Find the parameter name of the property you wish to edit; example: Cloth_Modulation_Color and change the parameter value as needed.
+
+ Do not use TextureParameterValues for editing texture references. Doing so will not update every reference of the texture. It is recommended to do so only in the Textures tab.
+FBX Modding • Link
+FBX Modding Tutorials • Link
+ Please note that currently imported FBX files must share the same skeleton as the mesh it's replacing.
+How to Export FBX models from UPK Explorer • Link
+Open the UPK and go to the objects tab. Search for your mesh and if supported within UPK Explorer, you can and export it by clicking the "Export FBX" button.
+
+ Make sure to click "Export FBX" and not "Export" - "Export" will export a .staticmesh or .skeletalmesh binary file which will be incompatible with mesh editors.
+How to prepare your FBX for UPK Explorer import • Link
+1: You must have proper bone weights assigned where necessary (not needed for static meshes).
+2: You must have the same skeleton/bones as the mesh you're replacing.
+3: You must have a vertex count of less than 65535 (some games will allow you to have more but for most games 65535 will be the limit per mesh.)
+4: You must export with the recommended settings for each program.
+
+How to import an FBX file • Link
+Step 1: Within UPK Explorer, open the package file you wish to modify.
+Step 2: Go to the Objects tab, search by type StaticMesh or SkeletalMesh, depending on the mesh you wish to export.
+Step 3: Find your desired mesh and click Export FBX.
+Step 4: Edit the FBX with an editor such as Maya or Blender.
+Step 5: Save the mesh with the following settings.
+Step 6: Within UPKExplorer, import the FBX you have now created by clicking "Import FBX."
+Step 7: Import the FBX file and click save copy or create game patch.
+Correct FBX Export Settings • Link
+Correct FBX Export settings for Blender • Link
+Setting	Value
+Forward	-Y Forward
+Up	Z up
+Apply Space Transform	False
+Triangulate Faces	True
+Tangent Spaces	True
+Armature FBX	Root
+Add Leaf Bones	False
+Correct FBX Export settings for Blender (BetterFBX) • Link
+Setting	Value
+FBX Version	FBX_2014_00
+Reset Mesh Rotation	False
+Tangents	True
+Triangulate	True
+Correct FBX Export settings for Maya • Link
+ It is recommended to apply smoothing and triangulation before export rather than selecting triangulation and smoothing during export.
+Setting	Value
+Smoothing Groups	True
+Tangents and Binormals	True
+Up Axis	Z
+FBX File Format	Binary, Version 2014/2015
+Correct FBX Export settings for 3DS Max • Link
+ It is recommended to apply smoothing and triangulation before export rather than selecting triangulation and smoothing during export.
+Setting	Value
+Smoothing Groups	True
+Tangents and Binormals	True
+Triangulation	True
+Up Axis	Z
+FBX File Format	Binary, Version 2014/2015
+Audio Modding • Link
+Known Audio Formats • Link
+Format	Status
+FMOD	Currently not supported.
+RiotSound	Currently not supported.
+Sound (UE2)	Export and import is supported. May require external tools to convert to and from.
+SoundNodeWave	Export and import is supported. May require external tools to convert to and from.
+SoundNodeWaveEx	Export and import is supported. May require external tools to convert to and from.
+WWise	Currently not supported.
+How to find the correct format for your audio file • Link
+The audio file format will be shown in the Sound/NodeWave/Ex object. Usually something like Ogg Vorbis 22050Hz Mono. To find the correct bit rate, simply export the ogg file then right click, go to properties, then details and it should give you the bitrate. For example, 352kbps.
+
+This means your imported sound must be a .ogg, with the bite rate of 352kbps, with the sample rate of 22050Hz and in mono.
+
+How to export and import Audio files • Link
+Step 1: Open your games folder in UPK Explorer and go to the Sounds tab.
+Step 2: Locate your desired audio file from the list. You will see the package it is contained in, as well as the audio format.
+Step 3: Go to the create game patch tab and open the package file your audio is contained in. ex; Sounds\ObjectSnd.uax
+Step 4: Click on your audio object. From here you can export the audio data. The file format will automatically be detected for you.
+Step 5: Edit your audio file as desired or import a new audio file.
+
+ Some games will be very strict when it comes to audio import. Make sure you keep the bitrate and number of channels the same as the game. For example, some games will require you to downmix to mono first or the audio file will refuse to play ingame.
+How to edit BIK Audio files • Link
+ As BIK does not have a preview, it may take some trial and error to get the sound you wish to edit.
+Step 1: Export your BIK sound.
+Step 2: Use RAD Video Tools to convert to your desired audio format.
+Step 3: Import your new audio file into Audacity.
+Step 4: Edit as needed. And export to your desired format .
+Step 5: Use RAD Video Tools to convert your new audio file to BIK by selecting your audio file and clicking "Bink it!" then "Bink."
+Step 5: Import the new BIK file into UPK Explorer and save copy/create game patch.
+
+How to edit FSB Audio files • Link
+Step 1: Export your FSB sound.
+Step 2: Use an FSB extractor to extract the FSB container and get to the audio file. We recommend fsbext.
+Step 3: Import your new MP3 into Audacity.
+Step 4: Edit as needed. And export to the desired file format.
+Step 5: fsbext to convert your new audio file to FSB by replacing your audio file with your new one in the extracted directory. Eg; FIRE_BURST_01. After you have ran the bat, you can find your new FSB in the "new" folder.
+Step 5: Import the new FSB file into UPK Explorer and save copy/create game patch.
+
+Game-Specific tutorials • Link
+Batman: Arkham Tutorials • Link
+How to create a new suit slot mod for Batman: Arkham City • Link
+ The following steps require that UPK Explorer is in "Advanced Mode".
+ The following steps may not apply to all games. For this example we will be using Batman Arkham City and creating a new slot for a black cape mod.
+Step 1 - Create a dummy folder
+Create a folder outside of the game folder, with the skeleton of the game directory. In this instance it will look something like ArkhamCityDummyFolder\BmGame\CookedPCConsole.
+Step 2 - Locating the files
+For this mod we will need Batman's files. These can be located in the following directory: Playable_Batman_Std_SF.upk and FEChar_Batman_SF - steamapps\common\Batman Arkham City\BmGame\CookedPCConsole move these to ArkhamCityDummyFolder\BmGame\CookedPCConsole. Additionally, you will also need to move over CharTextures.tfc and Textures.tfc
+Step 3 - Renaming strings:
+Open the FEChar_Batman_SF.upk and the Playable_Batman_Std_SF.upk and change the name of all modified objects (in this case that will be the cape texture, skeletalmesh and MIC objects) to something unique. You will also need to change the string of the upk names, both with and without the "_SF" extension for both "FEChar_Batman" and "Playable_Batman_Std". Change these to FEChar_Batman_BlackCape and Playable_Batman_BlackCape respectively and click the save icon at the top right. Once saved, rename the upks to match, they should be FEChar_Batman_BlackCape_SF and Playable_Batman_BlackCape_SF respectively.
+Step 3 - Extracting textures
+Go to the "Extract Textures" tab, search "cape" and click extract all at the bottom of the list. You will find them in UPK Working Folder. Ex; UPK Working\Batman Arkham City\Exports\PF_DXT1.
+Step 4 - Editing textures:
+Edit your textures as necessary, save as DDS with the same pixel formatting as the original and move them to the correct folder. For example, anything modified from UPK Working\Batman Arkham City\Exports\PF_DXT1 belongs in UPK Working\Batman Arkham City\Imports\PF_DXT1.
+Step 5 - Injecting textures/Modifying the UPK
+Inject your textures by going to the "Create Texture Pack" tab. Make sure you see all of your textures in the list and click "Create Texture Pack".
+Step 6 - Naming the TFC File
+It is recommended to give your suit slot a unique TFC name. Ideally this should be your username followed by the skin name, but anything that won't conflict is fine.
+Step 7 - Installing the TFC File
+Use TFC Installerto install the Texture Pack to and update Batman Arkham City's dummy folder.
+Step 8 - Riddler's Revenge Showcase
+Go to the RAddContentCharacterSelect and change CharacterName to match your skin., then find the SWFMovie object. you will need to export the binary data and change the string to match the new skin within an SWF editor like ffdec.
+Step 9 - The Character_SkinName.int file
+You will need to create a Batman_BlackCape.txt file, rename .txt to .int and then the int file will go inside BmGame\Localization\INT. It should look something like this:
+[CharSelect]
+Name=Batman (Black Cape)
+
+Step 10 - Sharing your mod:
+To share your newly created DLC mod, simply zip the contents of the ArkhamCityDummyFolder.
+
+Step 11 - Editing the Ini file
+The ini file will need to be edited by the end user of the mod. They will need to add a line to Batman Arkham City GOTY\BmGame\Config\PC\PCGame.ini.
+
+Under [BmGame.RPlayerController], they'll need to add the following line: +PlayableCharactersV2=(BaseId=0, Id=x, Name="Batman_BlackCape", bBad=false, Mask=0) Instead of X, they will need to replace that with a number that isn't currently occupied by any skin for that character.
+
+ Skins that use the same Id will clash with one another.
+How to create a new suit slot (DLC) mod for Batman: Arkham Origins • Link
+ The following steps require that UPK Explorer is in "Advanced Mode".
+ The following steps may not apply to all games. For this example we will be using Batman Arkham Origins and creating a new slot for a green face mod.
+Step 1 - Create a folder
+Create a folder outside of the game folder. This will be the locations we store our DLC files in. For the purpose of the tutorial we'll call it ArkhamOriginsSuitSlot.
+Step 2 - Locating the files
+For this mod we will need Batman's files. These can be located in the following directory: Playable_Batman_Std_SF.upk, BCChar_Batman_SF, and FEChar_Batman_SF - steamapps\common\Batman Arkham Origins\SinglePlayer\BmGame\CookedPCConsole move these to ArkhamOriginsSuitSlot\BmGame\CookedPCConsole. Additionally, you will also need to move over CharTextures.tfc and Textures.tfc to the same ArkhamOriginsSuitSlot\BmGame\CookedPCConsole folder.
+Step 3 - Renaming strings:
+Open the FEChar_Batman_SF.upk, BCChar_Bamtan_SF.upk and the Playable_Batman_Std_SF.upk and change the name of all modified objects (in this case that will be the face texture, head skeletalmesh and face MIC objects) to something unique. You will also need to change the string of the upk names, both with and without the "_SF" extension for both "FEChar_Batman" and "Playable_Batman_Std". Change these to FEChar_Batman_BlackCape, BCChar_Batman_GreenFace and Playable_Batman_GreenFace respectively and click the save icon at the top right. Once saved, rename the upks to match, they should be FEChar_Batman_GreenFace_SF, BCChar_Batman_GreenFace_SF and Playable_Batman_GreenFace_SF respectively.
+Step 4 - Extracting textures
+Go to the "Extract Textures" tab, search "face" and click extract all at the bottom of the list. You will find them in UPK Working Folder. Ex; UPK Working\Batman Arkham Origins\Exports\PF_DXT1.
+Step 5 - Editing textures:
+Edit your textures as necessary, save as DDS with the same pixel formatting as the original and move them to the correct folder. For example, anything modified from UPK Working\Batman Arkham Origins\Exports\PF_DXT1 belongs in UPK Working\Batman Arkham Origins\Imports\PF_DXT1.
+Step 6 - Injecting textures/Modifying the UPK
+Inject your textures by going to the "Create Texture Pack" tab. Make sure you see all of your textures in the list and click "Create Texture Pack".
+Step 7 - Naming the TFC File
+It is recommended to give your suit slot a unique TFC name. Ideally this should be your username followed by the skin name, but anything that won't conflict is fine.
+Step 8 - Installing the TFC File
+Use TFC Installerto install the Texture Pack to and update Batman Arkham Origins' dummy folder.
+Step 9 - Batcave and Challenge Mode Showcase
+Within both BCChar and FEChar, go to the RAddContentCharacterSelect and change CharacterName to match your skin., then find the SWFMovie object. you will need to export the binary data and change the string to match the new skin within an SWF editor like ffdec.
+Step 10 - The Character_SkinName.int file
+You will need to create a Batman_GreenFace.txt file, rename .txt to .int and then the int file will go inside ArkhamOriginsSuitSlot\BmGame\Localization. It should look something like this:
+[CharSelect]
+Name=Batman (Green Face)
+
+Step 11 - Creating the Ini file
+Create a txt file and call it DLC_BatmanGreenFace-BmGame.ini, then open it.
+
+Add the following text:
+
+[Bmgame.RGameInfo]
++DLCBundlesInstalled="BatmanGreenFace"
+
+[BmGame.RPlayerController]
++PlayableCharactersV2=(BaseId=0, Id=x, Name="Batman_GreenFace", bBad=false, Mask=0)
+
+Once saved, place in ArkhamOriginsSuitSlot\BmGame\Config.
+
+ Instead of X, you will need to replace that with a number that isn't currently occupied by any skin for that character. Be aware that two skins that occupy the same slot will clash.
+Step 12 - Sharing your mod:
+To share your newly created DLC mod, first delete the CharTextures.tfc and Textures.tfc from ArkhamOriginsSuitSlot\BmGame\CookedPCConsole, then rename ArkhamOriginsSuitSlot and zip it. The renamed ArkhamOriginsSuitSlot can be placed inside any DLC folder.
+
+How to create a new suit slot (DLC) mod for Batman: Arkham Knight • Link
+ The following steps require that UPK Explorer is in "Advanced Mode".
+ The following steps may not apply to all games. For this example we will be using Batman Arkham Knight and creating a new slot for the Dark Magic Harley Quinn skin.
+Step 1 - Locating the files
+For this mod we will need Harley Quinn's files. These can be located in the following directories: Playable_DLCHarleyQuinn_Std_SF.upk - steamapps\common\Batman Arkham Knight\DLC\313100\Content\BmGame\CookedPCConsole Showcase_Characters_Harley.upk & Showcase_UI_HarleyQuinn_SF.upk - steamapps\common\Batman Arkham Knight\BmGame\CookedPCConsole Open UPK Explorer and click Open Game Folder, then navigate to your Batman Arkham Knight install and select the Harley Quinn DLC.
+Step 2 - Extracting textures
+Go to the "Extract Textures" tab and click extract all at the bottom of the list. You will find them in UPK Working Folder. Ex; UPK Working\Batman Arkham Knight\Exports\PF_DXT1.
+Step 3 - Editing textures:
+Edit your textures as necessary, save as DDS with the same pixel formatting as the original and move them to the correct folder. For example, anything modified from UPK Working\Batman Arkham Knight\Exports\PF_DXT1 belongs in UPK Working\Batman Arkham Knight\Imports\PF_DXT1.
+Step 4 - Injecting textures/Modifying the UPK
+Inject your textures by going to the "Create Texture Pack" tab. Make sure you see all of your textures in the list and click "Create Texture Pack". You may also wish to modify the MIC or mesh objects.
+Step 5 - Renaming strings:
+Go to Create Game Patch and change the name of your modified objects to something unique. You will also need to change the string of the file names for showcase, icon and playable. For example the original strings for the playable file are "playable_dlcharleyquinn_std" and "Playable_DLCHarleyQuinn_Std_SF". Change these to playable_dlcharleyquinn_dmg and Playable_DLCHarleyQuinn_DMG_SF respectively and click "Create Game Patch".
+Step 6 - Showcase_UI
+Click Showcase_UI_HarleyQuinn_SF.upk and change its strings from "Showcase_UI_HarleyQuinn" to "Showcase_UI_GothicQuinn", save copy.
+Step 7 - Naming the TFC File
+It is recommended to give your suit slot a unique TFC name. Ideally this should be your username followed by the skin name, but anything that won't conflict is fine.
+Step 7 - Installing the TFC File
+Use TFC Installerto install the Game Patch/Texture Pack to and update the Harley Quinn DLC.
+Step 8 - Renaming the UPKs
+Rename the upk files to match the strings you renamed earlier. These should be "Playable_DLCHarleyQuinn_DMG_SF.upk" and "Showcase_Characters_GothicHarl" respectively. Also change Showcase_UI_HarleyQuinn_SF.upk to Showcase_UI_GothicQuinn_SF.upk
+Step 9 - DLC Subfolders
+Create your DLC subfolders. The folder will look something like this: "DLC\313100\DARKMAGICHARLEY". You will want to place your ini file inside DARKMAGICHARLEY\Config. Your new Showcase and Playable UPKs will go in DARKMAGICHARLEY\CookedPCConsole and your Localization file will go in DARKMAGICHARLEY\Localization\INT.
+Step 10 - The BmGame.ini file
+The BmGame.ini file will go inside DARKMAGICHARLEY\Config. It should look something like this:
+[Bmgame.RGameInfo]
++DLCBundlesInstalled="DarkMagicHarley"
+
+; Needs to be included to unlock default version of skin
+.ShowcaseItems=( Page="Players", Item="BatmanMk2", Skin="Playable_Batman_Std", Levels="Showcase_Ambient_Background|Showcase_Players_Batmanmk2", Camera="HumanL", SortIndex=100, Unlocked=TRUE )
+
+.ShowcaseItems=( Page="Players", Item="GothicQuinn", Skin="Playable_DLCHarleyQuinn_DMG", Levels="Showcase_Ambient_Background|Showcase_Characters_GothicHarl", Camera="HumanM", SortIndex=500, DLC=TRUE, Unlocked=TRUE )
+
+Step 11 - The GFxUI.int file
+The GFxUI.int file will go inside DARKMAGICHARLEY\Localization. It should look something like this:
+
+[Showcase]
+GothicQuinn=DARK MAGIC HARLEY QUINN SKIN
+
+GothicQuinn_Desc=The darkness within.
+
+Step 12 - Showcase Icon Replacement
+Now that you have your new suit slot ingame you will notice a duplicate Harley Quinn icon. To create a new one it is best to zoom in on Harley and take a screenshot. You will then want to open up the showcase_ui texture in UPK - Working\Batman Arkham Knight\Exports\PF_DXT1 and paste your screenshot over it, lining it up with the original as close as possible and save the texture with DXT1 compression, then inject as before.
+
+Step 13 - Sharing your mod:
+To share your newly created DLC mod, simply zip the equivilent of your DARKMAGICHARLEY folder. You may also wish to create a dummy folder of the numbers, in case your mod uses assets from a particular DLC.
+
+ It is recommended NOT to use the DLC method to replace skins as this will cause conflicts with skins that use TFC Installer. Only use TFC Installer for replacing skins.
+How to create a new Batmobile slot (DLC) mod for Batman: Arkham Knight • Link
+Step 1: Follow the same steps as for the New Suit Slot guide. This time using Playable_BatmobileName_SF.
+Step 2: Open the UPK and navigate to the object editor.
+Step 3: Find the Batmobile_BatmobileName_Archetype package and rename it to Batmobile_Rocksteady_Archetype
+Step 4: Find the BatmobileName RVehicleBatmobile object and rename it to Batmobile_Rocksteady
+Step 5: Save copy, delete original and remove _copy suffix.
+Credits for this guide go to kbachani
+
+How to create make glowing eyes for Batman: Arkham Knight • Link
+ The following steps require that UPK Explorer is in "Advanced Mode".
+Step 1: Open your Arkham Knight skin's UPK.
+Step 2: Find "Batman_BM3_V2_Eye_High_D2" and "Batman_BM3_V2_Eye_High_DS_7_D2", go to the "properties" tab of both and set LODGroup to "None".
+Step 3: "Find Batman_BM3_V2_eyeball_MAT_INST", go to the properties tab and select "ScalarParameterValues".
+Step 4: Scroll down the "ScalarParameterValues" list until you find "Glowing Eyes On Off", set this to 1.
+Step 5: Back out and click on "VectorParameterValues".
+Step 6: In the "VectorParameterValues" list, you will find "Glow Colour", "Iris_ColourInner" and "Iris_ColourOuter". Set these to your desired colour.
+ A value of 1 is recommended for a comic book style of glowing eyes, values higher than 1 will over expose the bloom and may give an undesired effect.
+Step 7: Rename all modified files so that the game will read them as unique objects. Make sure the new names are unique to the skin.
+ It is recommended to rename from the objects tab so that your renamed objects won't interfere with the import table, as this can cause problems.
+How to convert any UPK into a playable skin • Link
+ This guide is applicable to Arkham City, Origins and Knight.
+ It is recommended to export the RAddContentPlayerCharacterMesh object from a character that has ExtraMeshes, such as Azrael.
+Step 1: Open your a character's UPK. Ex; Playable_Azrael_Std and export the RAddContentPlayerCharacterMesh object.
+Step 2: Open the upk you wish to turn into a playable skin, eg; Death_TwoFace:.
+Step 3: Import RAddContentPlayerCharacterMesh file at the root, and name as required.
+Step 4: Choose your MainMesh, BodyMesh and PhysicsAsset as desired.
+Step 5: Rename the file name string (eg "Death_TwoFace" to "Playable_Batman_TwoFace_SF".
+Step 6: Save copy and rename your copied file from "Death_TwoFace" to "Playable_Batman_TwoFace_SF"
+Step 7: Follow the new suit slot guide to turn it into a unique skin.
+How to make materials invisible Batman: Arkham Knight • Link
+Step 1: Open Arkham Knight's Startup.upk.
+Step 2: Export Character_Shared_BM3\Materials\Invisible.
+Step 3: Open your skin's .UPK.
+Step 4: Click "Import package at root" at the top left of the the Objects tab and select your exported Character_Shared_BM3.Materials.Invisible.Material."
+Step 5: Click "Import as new object, then click ok.
+Step 6: Go to your skeletalmesh files and set the desired sections to "Invisible"
+How to make eyelashes invisible in Batman: Arkham Knight • Link
+Step 1: Open your skin mod file
+Step 2: Search for "Batman_BM3_V2_Wetline_MAT_INST" and open it
+Step 3: Assign "Batman_BM3_V2_Wetline_R" to "Character_Shared_BM3\Maps\Black"
+Step 4: Save as copy, rename "Batman_BM3_V2_Wetline_MAT_INST" to something else if it's on the Showcase_Players UPK.
+How to swap skins between characters as New Suit Slots • Link
+ The following steps require that UPK Explorer is in "Advanced Mode".
+Step 1: Open the UPK you want to convert to another character, for example, for this tutorial we will choose the Flashpoint Batman skin in Arkham Knight, we choose the UPKS with "FlashParadox" on it, "Playable_Batman_FlashParadox" Showcase_Players_BatmanFlashParadox", and the "Showcase_UI_BatmanFlashParadox"
+Step 2: Go to the Playable UPK, search "Playable_Batman_FlashParadox" and then replace with "Playable_DLCRedHood_FlashParadox", replace all then Save copy.
+Step 3: For the Showcase UI UPK, search for "Batman" then replace with "DLCRedHood", replace all and then save copy.
+Step 4: Delete the Original UPKs and remove the _copy suffix.
+Step 5: Follow the New Suit Slot guide to make it a New Suit Slot.
+How to properly change the color of cape for Batman:Arkham Asylum • Link
+Step 1: Within UPK Explorer, open your game folder and extract the textures for cape.After that edit the diffuse,normal and opacity texture in your image editor,if you are using custom model for the cape,replace the textures with your custom textures.
+Step 2: Default cape material instance is forcing diffuse texture to blend with dark blue color and extra normal maps,to prevent this happening you must assign a new material for the cape to do that follow the step 3.
+Step 3: Find a random character material that is used for hair,for example "Joker_Hair_MAT" export this material as binary and reimport it back into same path as a copy and rename it,give it a custom name such as "batman_cape_new_mat".
+Step 4: Open the material properties of the new custom material and change the "ReferencedTextures" and set the custom cape textures that you have created earlier,you can set "null" for the textures you dont need such as "Joker_Hair_Gradients".
+Step 5: Open the cape model and link the custom material to it and save it.This method is only recommended for custom models as it potentially disables the model's extra battle diffuse,opacity and detail normal texture features.
